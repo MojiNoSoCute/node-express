@@ -87,13 +87,14 @@ app.put("/api/products/:id", (req,res)=>{
 // delete product by id
 app.delete("/api/products/:id", (req,res)=>{
     const productId = Number(req.params.id)
-
-    const product = products.find(p => p.id === productId)
-    if (!product) {
+    const productIndex = products.findIndex((p) => p.id === productId)
+    if (productIndex === -1) {
         res.status(404).json({ message: "No id found"})
     }
-
-    alert("are you want to delete")
+    
+    const deletedProduct = products.splice(productIndex, 1)
+    return res.status(200).json({message: "deleted success",
+        deletedProduct: deletedProduct[0]})
 
 })
 
